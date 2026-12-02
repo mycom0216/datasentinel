@@ -1,0 +1,11 @@
+{"id":"A01","quantity":2,"unitPrice":1000,"currency":"KRW"}
+{"id":"A02","quantity":"3","unitPrice":2000,"currency":"KRW"}
+{"id":"A03","quantity":-1,"unitPrice":3000,"currency":"KRW"}
+{"id":"A04","quantity":1,"unitPrice":4000,"currency":"EUR"}
+{"id":"A05","quantity":1,"unitPrice":5000,"currency":"USD","email":"wrong-address"}
+{"id":"A06","unitPrice":6000,"currency":"KRW"}
+{"id":"A01","quantity":2,"unitPrice":1000,"currency":"KRW"}
+{"id":"A01","quantity":9,"unitPrice":1000,"currency":"KRW"}
+{"id":"A07","quantity":1,"unitPrice":7000,"currency":"KRW","unexpected":true}
+{bad-json
+{"id":"A08","quantity":1,"unitPrice":8000,"currency":"USD"}

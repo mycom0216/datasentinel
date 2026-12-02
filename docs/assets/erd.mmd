@@ -1,0 +1,40 @@
+erDiagram
+ batches {
+  INTEGER id PK
+  TEXT batch_key
+  TEXT content_hash
+  TEXT contract_json
+  TEXT contract_hash
+  INTEGER total
+  TEXT created_at
+ }
+ records ||--o{ quarantine : resolved_record_id
+ batches ||--o{ quarantine : batch_id
+ quarantine {
+  INTEGER id PK
+  INTEGER batch_id
+  INTEGER line
+  TEXT raw
+  TEXT errors_json
+  TEXT state
+  INTEGER revision
+  INTEGER resolved_record_id
+ }
+ batches ||--o{ records : batch_id
+ records {
+  INTEGER id PK
+  TEXT external_id
+  TEXT payload_json
+  TEXT payload_hash
+  INTEGER batch_id
+  INTEGER line
+ }
+ records ||--o{ repairs : record_id
+ quarantine ||--o{ repairs : quarantine_id
+ repairs {
+  INTEGER id PK
+  INTEGER quarantine_id
+  INTEGER record_id
+  TEXT replacement_json
+  TEXT created_at
+ }

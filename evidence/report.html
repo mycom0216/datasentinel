@@ -1,0 +1,34 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DataSentinel 실행 보고서</title><style>body{font:14px/1.8 Segoe UI,Malgun Gothic,sans-serif;background:#f1f5f8;color:#193447}main{max-width:1100px;margin:25px auto;background:white;padding:32px;border-top:7px solid #7563ad}table{width:100%;border-collapse:collapse;font-size:12px}td,th{border:1px solid #cfdbe2;padding:8px;text-align:left;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f8;padding:16px}.table{overflow-x:auto}</style><main><p>DATA CONTRACT PIPELINE LAB</p><h1>DataSentinel 실행 보고서</h1><p>자체 작성한 가상 주문 JSONL 11행 · 2026-12-02T00:40:34.096Z</p><h2>처리 결과</h2><pre>{
+  &quot;inputRows&quot;: 11,
+  &quot;initialAccepted&quot;: 2,
+  &quot;initialQuarantined&quot;: 8,
+  &quot;identicalRowsSkipped&quot;: 1,
+  &quot;duplicateBatch&quot;: true,
+  &quot;afterRepairAccepted&quot;: 3,
+  &quot;open&quot;: 7,
+  &quot;resolved&quot;: 1,
+  &quot;ragMode&quot;: &quot;source-only&quot;
+}</pre><p>accepted는 현재 records 수이며 quarantine은 원본 오류 행 이력입니다. 수정 후 resolved 격리 행과 accepted는 서로 중복될 수 있습니다.</p><h2>격리 이력</h2><div class="table"><table><tr><th>ID</th><th>원본 행</th><th>상태</th><th>오류</th><th>원본</th></tr><tr><td>1</td><td>2</td><td>resolved</td><td>TYPE: quantity</td><td><code>{&quot;id&quot;:&quot;A02&quot;,&quot;quantity&quot;:&quot;3&quot;,&quot;unitPrice&quot;:2000,&quot;currency&quot;:&quot;KRW&quot;}</code></td></tr><tr><td>2</td><td>3</td><td>open</td><td>RANGE: quantity</td><td><code>{&quot;id&quot;:&quot;A03&quot;,&quot;quantity&quot;:-1,&quot;unitPrice&quot;:3000,&quot;currency&quot;:&quot;KRW&quot;}</code></td></tr><tr><td>3</td><td>4</td><td>open</td><td>ENUM: currency</td><td><code>{&quot;id&quot;:&quot;A04&quot;,&quot;quantity&quot;:1,&quot;unitPrice&quot;:4000,&quot;currency&quot;:&quot;EUR&quot;}</code></td></tr><tr><td>4</td><td>5</td><td>open</td><td>FORMAT: email</td><td><code>{&quot;id&quot;:&quot;A05&quot;,&quot;quantity&quot;:1,&quot;unitPrice&quot;:5000,&quot;currency&quot;:&quot;USD&quot;,&quot;email&quot;:&quot;wrong-address&quot;}</code></td></tr><tr><td>5</td><td>6</td><td>open</td><td>REQUIRED: quantity</td><td><code>{&quot;id&quot;:&quot;A06&quot;,&quot;unitPrice&quot;:6000,&quot;currency&quot;:&quot;KRW&quot;}</code></td></tr><tr><td>6</td><td>8</td><td>open</td><td>DUPLICATE: id</td><td><code>{&quot;id&quot;:&quot;A01&quot;,&quot;quantity&quot;:9,&quot;unitPrice&quot;:1000,&quot;currency&quot;:&quot;KRW&quot;}</code></td></tr><tr><td>7</td><td>9</td><td>open</td><td>EXTRA: unexpected</td><td><code>{&quot;id&quot;:&quot;A07&quot;,&quot;quantity&quot;:1,&quot;unitPrice&quot;:7000,&quot;currency&quot;:&quot;KRW&quot;,&quot;unexpected&quot;:true}</code></td></tr><tr><td>8</td><td>10</td><td>open</td><td>MALFORMED: $</td><td><code>{bad-json</code></td></tr></table></div><h2>수정 이력</h2><pre>{
+  &quot;id&quot;: 1,
+  &quot;state&quot;: &quot;resolved&quot;,
+  &quot;revision&quot;: 1,
+  &quot;recordId&quot;: 3
+}</pre><h2>RAG 근거 안내</h2><pre>{
+  &quot;mode&quot;: &quot;source-only&quot;,
+  &quot;answer&quot;: &quot;[G03] 문자열과 숫자와 boolean은 다른 JSON 타입입니다. 계약과 원본 형식을 확인하고 의미가 맞는 값으로 수정합니다. null은 현재 계약 구현에서 허용하지 않습니다. 숫자로 자동 변환하거나 소수점을 임의로 버리지 않습니다.&quot;,
+  &quot;sources&quot;: [
+    {
+      &quot;id&quot;: &quot;G03&quot;,
+      &quot;rules&quot;: [
+        &quot;TYPE&quot;
+      ],
+      &quot;title&quot;: &quot;데이터 타입 오류 검토&quot;,
+      &quot;text&quot;: &quot;문자열과 숫자와 boolean은 다른 JSON 타입입니다. 계약과 원본 형식을 확인하고 의미가 맞는 값으로 수정합니다. null은 현재 계약 구현에서 허용하지 않습니다. 숫자로 자동 변환하거나 소수점을 임의로 버리지 않습니다.&quot;,
+      &quot;source&quot;: &quot;https://www.rfc-editor.org/rfc/rfc8259&quot;,
+      &quot;score&quot;: 9.7555,
+      &quot;coverage&quot;: 1
+    }
+  ],
+  &quot;model&quot;: null,
+  &quot;reason&quot;: &quot;모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다.&quot;
+}</pre><p>타입과 범위 검증의 로컬 시연이며 실제 고객 데이터 품질이나 업무 정확도를 평가한 결과가 아닙니다.</p></main></html>

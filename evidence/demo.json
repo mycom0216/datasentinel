@@ -1,0 +1,204 @@
+{
+  "measuredAt": "2026-12-02T00:40:34.096Z",
+  "node": "v26.13.0",
+  "summary": {
+    "inputRows": 11,
+    "initialAccepted": 2,
+    "initialQuarantined": 8,
+    "identicalRowsSkipped": 1,
+    "duplicateBatch": true,
+    "afterRepairAccepted": 3,
+    "open": 7,
+    "resolved": 1,
+    "ragMode": "source-only"
+  },
+  "repair": {
+    "id": 1,
+    "state": "resolved",
+    "revision": 1,
+    "recordId": 3
+  },
+  "quarantine": [
+    {
+      "id": 1,
+      "batch_id": 1,
+      "line": 2,
+      "raw": "{\"id\":\"A02\",\"quantity\":\"3\",\"unitPrice\":2000,\"currency\":\"KRW\"}",
+      "errors_json": "[{\"code\":\"TYPE\",\"field\":\"quantity\",\"message\":\"integer 타입이 필요합니다. null은 지원하지 않습니다.\"}]",
+      "state": "resolved",
+      "revision": 1,
+      "resolved_record_id": 3,
+      "errors": [
+        {
+          "code": "TYPE",
+          "field": "quantity",
+          "message": "integer 타입이 필요합니다. null은 지원하지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "batch_id": 1,
+      "line": 3,
+      "raw": "{\"id\":\"A03\",\"quantity\":-1,\"unitPrice\":3000,\"currency\":\"KRW\"}",
+      "errors_json": "[{\"code\":\"RANGE\",\"field\":\"quantity\",\"message\":\"허용 숫자 범위 밖입니다.\"}]",
+      "state": "open",
+      "revision": 0,
+      "resolved_record_id": null,
+      "errors": [
+        {
+          "code": "RANGE",
+          "field": "quantity",
+          "message": "허용 숫자 범위 밖입니다."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "batch_id": 1,
+      "line": 4,
+      "raw": "{\"id\":\"A04\",\"quantity\":1,\"unitPrice\":4000,\"currency\":\"EUR\"}",
+      "errors_json": "[{\"code\":\"ENUM\",\"field\":\"currency\",\"message\":\"허용 enum 값이 아닙니다.\"}]",
+      "state": "open",
+      "revision": 0,
+      "resolved_record_id": null,
+      "errors": [
+        {
+          "code": "ENUM",
+          "field": "currency",
+          "message": "허용 enum 값이 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "batch_id": 1,
+      "line": 5,
+      "raw": "{\"id\":\"A05\",\"quantity\":1,\"unitPrice\":5000,\"currency\":\"USD\",\"email\":\"wrong-address\"}",
+      "errors_json": "[{\"code\":\"FORMAT\",\"field\":\"email\",\"message\":\"이메일의 간단한 형식 검사에 실패했습니다.\"}]",
+      "state": "open",
+      "revision": 0,
+      "resolved_record_id": null,
+      "errors": [
+        {
+          "code": "FORMAT",
+          "field": "email",
+          "message": "이메일의 간단한 형식 검사에 실패했습니다."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "batch_id": 1,
+      "line": 6,
+      "raw": "{\"id\":\"A06\",\"unitPrice\":6000,\"currency\":\"KRW\"}",
+      "errors_json": "[{\"code\":\"REQUIRED\",\"field\":\"quantity\",\"message\":\"필수 필드가 없습니다.\"}]",
+      "state": "open",
+      "revision": 0,
+      "resolved_record_id": null,
+      "errors": [
+        {
+          "code": "REQUIRED",
+          "field": "quantity",
+          "message": "필수 필드가 없습니다."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "batch_id": 1,
+      "line": 8,
+      "raw": "{\"id\":\"A01\",\"quantity\":9,\"unitPrice\":1000,\"currency\":\"KRW\"}",
+      "errors_json": "[{\"code\":\"DUPLICATE\",\"field\":\"id\",\"message\":\"동일 식별자의 저장 내용과 충돌합니다.\"}]",
+      "state": "open",
+      "revision": 0,
+      "resolved_record_id": null,
+      "errors": [
+        {
+          "code": "DUPLICATE",
+          "field": "id",
+          "message": "동일 식별자의 저장 내용과 충돌합니다."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "batch_id": 1,
+      "line": 9,
+      "raw": "{\"id\":\"A07\",\"quantity\":1,\"unitPrice\":7000,\"currency\":\"KRW\",\"unexpected\":true}",
+      "errors_json": "[{\"code\":\"EXTRA\",\"field\":\"unexpected\",\"message\":\"계약에 없는 필드입니다.\"}]",
+      "state": "open",
+      "revision": 0,
+      "resolved_record_id": null,
+      "errors": [
+        {
+          "code": "EXTRA",
+          "field": "unexpected",
+          "message": "계약에 없는 필드입니다."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "batch_id": 1,
+      "line": 10,
+      "raw": "{bad-json",
+      "errors_json": "[{\"code\":\"MALFORMED\",\"field\":\"$\",\"message\":\"JSON 문법 오류입니다.\"}]",
+      "state": "open",
+      "revision": 0,
+      "resolved_record_id": null,
+      "errors": [
+        {
+          "code": "MALFORMED",
+          "field": "$",
+          "message": "JSON 문법 오류입니다."
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": 1,
+      "external_id": "A01",
+      "payload_json": "{\"currency\":\"KRW\",\"id\":\"A01\",\"quantity\":2,\"unitPrice\":1000}",
+      "payload_hash": "7572973d048a272080f38bc65197e0e0bb49d72344103d74595f4412b2cdda41",
+      "batch_id": 1,
+      "line": 1
+    },
+    {
+      "id": 2,
+      "external_id": "A08",
+      "payload_json": "{\"currency\":\"USD\",\"id\":\"A08\",\"quantity\":1,\"unitPrice\":8000}",
+      "payload_hash": "2461921540693fa3c8ef9c8a5512d6cba602b5b6ec9534530c416a57286660a1",
+      "batch_id": 1,
+      "line": 11
+    },
+    {
+      "id": 3,
+      "external_id": "A02",
+      "payload_json": "{\"currency\":\"KRW\",\"id\":\"A02\",\"quantity\":3,\"unitPrice\":2000}",
+      "payload_hash": "a3f693476674a0bcc7f124ff9c6f0e6338c26b50d4d6f8f44286631f766c2eed",
+      "batch_id": 1,
+      "line": 2
+    }
+  ],
+  "advice": {
+    "mode": "source-only",
+    "answer": "[G03] 문자열과 숫자와 boolean은 다른 JSON 타입입니다. 계약과 원본 형식을 확인하고 의미가 맞는 값으로 수정합니다. null은 현재 계약 구현에서 허용하지 않습니다. 숫자로 자동 변환하거나 소수점을 임의로 버리지 않습니다.",
+    "sources": [
+      {
+        "id": "G03",
+        "rules": [
+          "TYPE"
+        ],
+        "title": "데이터 타입 오류 검토",
+        "text": "문자열과 숫자와 boolean은 다른 JSON 타입입니다. 계약과 원본 형식을 확인하고 의미가 맞는 값으로 수정합니다. null은 현재 계약 구현에서 허용하지 않습니다. 숫자로 자동 변환하거나 소수점을 임의로 버리지 않습니다.",
+        "source": "https://www.rfc-editor.org/rfc/rfc8259",
+        "score": 9.7555,
+        "coverage": 1
+      }
+    ],
+    "model": null,
+    "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+  }
+}

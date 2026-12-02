@@ -1,0 +1,9 @@
+[
+ {"id":"G01","rules":["MALFORMED"],"title":"JSON 문법 오류 수정","text":"원본 행의 JSON 따옴표와 쉼표와 괄호를 확인합니다. 파싱 가능한 객체로 수정한 다음 재처리합니다. 원본 raw는 격리 테이블에 남기며 수정 데이터는 별도로 기록합니다.","source":"https://www.rfc-editor.org/rfc/rfc8259"},
+ {"id":"G02","rules":["REQUIRED"],"title":"필수값 누락 확인","text":"계약의 required 필드와 식별자를 확인합니다. 원본 데이터 제공자에게 누락값을 확인하고 올바른 값으로 수정합니다. AI가 누락값을 임의로 채우지 않습니다.","source":"https://www.rfc-editor.org/rfc/rfc8259"},
+ {"id":"G03","rules":["TYPE"],"title":"데이터 타입 오류 검토","text":"문자열과 숫자와 boolean은 다른 JSON 타입입니다. 계약과 원본 형식을 확인하고 의미가 맞는 값으로 수정합니다. null은 현재 계약 구현에서 허용하지 않습니다. 숫자로 자동 변환하거나 소수점을 임의로 버리지 않습니다.","source":"https://www.rfc-editor.org/rfc/rfc8259"},
+ {"id":"G04","rules":["RANGE","LENGTH"],"title":"범위와 길이 제한 확인","text":"계약의 min과 max와 maxLength 및 행 크기 제한을 확인합니다. 원본 의미를 확인하고 허용 범위의 값으로 수정하거나 계약 변경을 검토합니다. 큰 값을 임의로 자르거나 줄이지 않습니다.","source":"https://nodejs.org/api/buffer.html"},
+ {"id":"G05","rules":["ENUM","EXTRA"],"title":"허용값과 추가 필드 확인","text":"계약에 허용된 enum 목록과 필드 이름을 확인합니다. 제공자의 필드 이름 변경이나 신규 값 도입 여부를 확인합니다. 추가 필드나 알 수 없는 값을 자동 삭제하지 않습니다.","source":"https://www.rfc-editor.org/rfc/rfc8259"},
+ {"id":"G06","rules":["DUPLICATE"],"title":"식별자 중복 충돌 검토","text":"동일 식별자의 저장 데이터와 원본 행을 비교합니다. 같은 내용이면 중복 적재를 생략하고 다른 내용이면 격리합니다. 수정 재처리는 기존 내용을 덮어쓰지 않으므로 갱신 목적의 이벤트는 별도 정책이 필요합니다.","source":"https://www.sqlite.org/lang_createtable.html"},
+ {"id":"G07","rules":["FORMAT"],"title":"이메일과 날짜 형식 확인","text":"UTC 날짜시간은 Z로 끝나는 ISO 형식을 사용합니다. 이메일 검사는 간단한 모양 검사이며 실제 주소 존재 여부를 확인하지 않습니다. 원본 제공자에게 값을 확인한 뒤 수정합니다.","source":"https://www.rfc-editor.org/rfc/rfc3339"}
+]

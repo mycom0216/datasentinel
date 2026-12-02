@@ -1,0 +1,41 @@
+{
+  "inputRows": 11,
+  "initialAccepted": 2,
+  "initialQuarantined": 8,
+  "identicalRowsSkipped": 1,
+  "duplicateBatch": true,
+  "afterRepairAccepted": 3,
+  "open": 7,
+  "resolved": 1,
+  "ragMode": "source-only"
+}
+✔ 정상 행 허용 (1.2205ms)
+✔ 문자 숫자를 자동 변환하지 않음 (0.1769ms)
+✔ 소수 정수 거절 (0.113ms)
+✔ 필수 누락 및 공백 식별자 (0.1106ms)
+✔ 최솟값과 최댓값 (0.1364ms)
+✔ enum과 추가 필드 (0.1219ms)
+✔ 이메일 모양 검사 (0.2011ms)
+✔ null과 배열 루트 거절 (0.1025ms)
+✔ UTC 날짜와 유효하지 않은 달력 날짜 (0.9563ms)
+✔ 미지원 계약 속성 거절 (0.4469ms)
+✔ 배치 재시도는 멱등, 변경 입력 충돌 (3.1015ms)
+✔ 행 순서와 키 순서에 상관없이 같은 내용 중복 생략 (1.4532ms)
+✔ 동일 식별자 다른 데이터 격리 (1.2072ms)
+✔ 잘못된 JSON 격리와 원본 행 번호 보존 (1.1185ms)
+✔ 빈 입력과 크기 및 행 개수 거절 (1.8013ms)
+✔ 수정 재처리와 이중 재처리 방지 (1.5021ms)
+✔ 잘못된 수정은 원자적으로 롤백 (1.2015ms)
+✔ 낙관적 revision 충돌 (1.0853ms)
+✔ 재시작 후 격리·정상 데이터 보존 (35.6033ms)
+✔ RAG 오류 유형 제한과 기권 (1.3068ms)
+✔ 모의 모델 허위 인용 거절 (0.5626ms)
+✔ 가상 11행의 수치와 수정 결과 (5.8205ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.8891
