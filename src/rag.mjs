@@ -5,6 +5,7 @@ export function tokenize(text){
   const words=text.normalize('NFKC').toLowerCase().match(/[a-z0-9_]+|[가-힣]+/g)||[];
   return words.flatMap(w=>/^[가-힣]+$/.test(w)&&w.length>1?Array.from({length:w.length-1},(_,i)=>w.slice(i,i+2)):[w]);
 }
+// 진단 규칙과 연결된 가이드만 결과 후보로 삼되, 검색어의 드문 정도와 길이 보정은 전체 가이드 집합을 기준으로 계산한다.
 export function retrieve(question,rule){
   const corpus=guides.filter(g=>g.rules.includes(rule));if(!corpus.length) return [];
   const q=[...new Set(tokenize(question))], docs=guides.map(g=>tokenize(g.title+' '+g.text));
@@ -22,6 +23,7 @@ export async function answer(finding,question,{model=process.env.OLLAMA_MODEL||'
   if(typeof question!=='string'||question.trim().length<2||question.length>500) throw new InputError('질문은 2~500자입니다.');
   const sources=retrieve(question,finding.rule);
   if(!sources.length) return {mode:'abstained',answer:'이 변경 항목에 맞는 질문 근거를 찾지 못했습니다. 변경 내용과 관련된 용어로 질문을 좁혀 주세요.',sources:[],model:null};
+  // 기권은 검색 근거 자체가 없을 때고, source-only는 근거가 있지만 모델을 사용할 수 없을 때다. 상태를 구분하면 화면에서 가이드 원문을 모델 생성 답으로 표시하지 않는다.
   const fallback=reason=>({mode:'source-only',answer:sources.map(g=>`[${g.id}] ${g.text}`).join('\n\n'),sources,model:null,reason});
   if(!model) return fallback('모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다.');
   try{

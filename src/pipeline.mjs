@@ -4,6 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 export class DataError extends Error{}
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+// 객체의 키 순서가 다른 동일 JSON은 같은 해시를 내야 내용 중복으로 판단할 수 있다. 배열의 순서는 데이터의 일부이므로 바꾸지 않는다.
 function canonical(x){if(Array.isArray(x))return x.map(canonical);return object(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;}
 export const serialize=x=>JSON.stringify(canonical(x));
 export const digest=x=>createHash('sha256').update(x).digest('hex');
@@ -40,6 +41,7 @@ export function validateRow(row,contract){
 }
 export class Pipeline{
  constructor(file=':memory:'){if(file!==':memory:')mkdirSync(dirname(file),{recursive:true});this.db=new DatabaseSync(file);this.db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));}
+ // 배치 키 재사용과 행 식별자 재사용을 별개로 처리한다. 같은 키에 같은 원본·계약이면 배치를 다시 넣지 않고, 같은 행 ID라도 내용이 달라지면 덮어쓰지 않고 격리한다.
  ingest(batchKey,text,contract){
   validateContract(contract);if(typeof batchKey!=='string'||!batchKey.trim()||batchKey.length>100)throw new DataError('batch key는 1~100자입니다.');
   if(typeof text!=='string'||Buffer.byteLength(text)>2*1024*1024)throw new DataError('입력은 2MiB 이하 문자열이어야 합니다.');
@@ -64,6 +66,7 @@ export class Pipeline{
  list(){return this.db.prepare('SELECT id FROM batches ORDER BY id').all().map(x=>this.batch(x.id));}
  records(){return this.db.prepare('SELECT * FROM records ORDER BY id').all();}
  quarantined(){return this.db.prepare('SELECT * FROM quarantine ORDER BY id').all().map(x=>({...x,errors:JSON.parse(x.errors_json)}));}
+ // 수정 요청의 revision이 현재 버전과 일치할 때만 반영한다. 최초 배치의 계약으로 대체 행을 다시 검증하고 행 저장·격리 상태·수정 기록을 한 트랜잭션으로 끝낸다.
  repair(id,replacement,expectedRevision){
   if(!Number.isInteger(expectedRevision)||expectedRevision<0)throw new DataError('expectedRevision이 필요합니다.');
   this.db.exec('BEGIN IMMEDIATE');try{
