@@ -22,6 +22,8 @@ export function validateContract(c){
  if(c.fields[c.idField].type!=='string'||c.fields[c.idField].required!==true)throw new DataError('idField는 필수 string이어야 합니다.');
  return c;
 }
+// 계약은 필드에 어떤 값을 허용하는지 정의하고, 행 검증은 개별 입력이 그 계약을 지키는지 검사합니다.
+// 필드 타입 정책을 바꾸는 일과 한 행을 수정하는 일을 나눠 보면 실패 원인을 찾기 쉽습니다.
 export function validateRow(row,contract){
  const errors=[],add=(code,field,message)=>errors.push({code,field,message});
  if(!object(row))return [{code:'TYPE',field:'$',message:'행은 JSON 객체여야 합니다.'}];
